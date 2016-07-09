@@ -8,11 +8,11 @@ To enable this feature, make sure you are logged in with a user with administrat
 
 ![Webhook Configuration Panel](http://i.imgur.com/xntZNns.png)
 
-Come up with a secret that you will use to verify Github's payloads. Type this secret into the box, hit **Save Settings**. By adding a secret, you have enabled listening for webhooks on your platform. Now, you must create the webhook on Github. In your Github repository's settings, go to the tab on the left labeled **Webhooks & services**. Click **Add webhook**. You may arrive at a page that looks like this:
+Come up with a secret that you will use to verify Github's payloads. Type this secret into the box, hit **Save Settings**. By adding a secret, you have enabled listening for webhooks on your platform. Now, you must create the webhook on Github. In your Github repository's settings, go to the tab on the left labeled **Webhooks & services**. Click **Add webhook**. You'll get to a page like this:
 
 ![New Webhook Page](http://i.imgur.com/HH4KpEN.png)
 
-- For **Payload URL**, put `http://<your_domain>/api/admin/webhook`, obviously replacing `<your_domain>` with your actual domain.
+- For **Payload URL**, put `http://<your_domain>/api/admin/webhook`, replacing `<your_domain>` with your actual domain.
 - Leave **Content type** as `application/json`.
 - Type in the secret that you created earlier for **Secret**.
 - Ideally, you should leave **triggers** as just `push` events, but it's up to you to change that value as you see fit.
@@ -20,7 +20,7 @@ Come up with a secret that you will use to verify Github's payloads. Type this s
 
 With this, your platform and Github know about each others' existence. But we're not done. Most likely, the Github repository that you use for storing your problems will be private so random stalkers can't access your competition problems before the competition begins. Therefore, the platform will need authentication to be able to pull from your repository.
 
-Like you (hopefully), the platform is able to authenticate to Github through SSH keys. So you need to add the platform's *public key* to your repository. It's important to note that you are adding it to the repository only, and not your account. First, locate the public key in the **CTF Settings** screen from earlier where you created the secret. You should now see the platform's public key displayed. Then, go to your Github repository's settings page again, and this time, go to the **Deploy keys** tab instead. Upon clicking **Add deploy key**, you will be presented to a screen similar to this:
+The platform is able to authenticate to Github through SSH keys, so you need to add the platform's *public key* to your repository. It's important to note that you are adding it to the repository only, and not your account. First, locate the public key in the **CTF Settings** screen from earlier where you created the secret. You should now see the platform's public key displayed. Then, go to your Github repository's settings page again, and this time, go to the **Deploy keys** tab instead. Upon clicking **Add deploy key**, you'll see a screen like this:
 
 ![New Deploy Key](http://i.imgur.com/GDVIzvX.png)
 
